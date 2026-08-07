@@ -224,12 +224,6 @@ window.addEventListener('pagehide', () => {
   атаку через подмену на `none` или через alg confusion.
 - CORS управляется `APP_ENV`/`ALLOWED_ORIGINS` (см. таблицу переменных
   выше): в проде сервис не запустится с открытым для любого Origin CORS.
-- ⚠️ `mediamtx.yml` использует `pass: ${MEDIAMTX_API_PASS}` в расчёте на
-  подстановку переменной окружения внутри yml-файла — это не официально
-  задокументированный механизм MediaMTX. После деплоя проверьте, что
-  `apiuser` реально требует пароль (запрос к control API без
-  `Authorization` должен вернуть 401); если нет — перенесите
-  `authInternalUsers` в переменную окружения `MTX_AUTHINTERNALUSERS`
   (JSON-массив, официальный override-механизм MediaMTX).
 - В `docker-compose.prod.yml` control API MediaMTX и порт stream-proxy
   публикуются только на `127.0.0.1` по умолчанию — доступ снаружи хоста
