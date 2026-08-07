@@ -145,7 +145,7 @@ func (s *Server) handleHLS(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if strings.HasSuffix(resource, ".m3u8") {
-		s.Store.Touch(sessionID, s.SessionTTL)
+		_, _ = s.Store.Touch(sessionID, s.SessionTTL)
 	}
 
 	r2 := r.Clone(r.Context())
@@ -161,11 +161,11 @@ func (s *Server) handleHLS(w http.ResponseWriter, r *http.Request) {
 }
 
 func handleHealthz(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("ok"))
+	_, _ = w.Write([]byte("ok"))
 }
 
 func writeJSON(w http.ResponseWriter, code int, v interface{}) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(code)
-	json.NewEncoder(w).Encode(v)
+	_ = json.NewEncoder(w).Encode(v)
 }
