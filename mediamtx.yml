@@ -1,0 +1,15 @@
+authMethod: internal
+authInternalUsers:
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: publish
+      - action: read
+      - action: playback
+
+  - user: apiuser
+    pass: ${MEDIAMTX_API_PASS}
+    ips: []
+    permissions:
+      - action: api

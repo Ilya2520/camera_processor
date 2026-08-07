@@ -1,0 +1,30 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:1.20.0
+    restart: unless-stopped
+    environment:
+      MEDIAMTX_API_PASS: ${MEDIAMTX_API_PASS}
+      MTX_API: "yes"
+      MTX_HLSVARIANT: mpegts
+      MTX_HLSSEGMENTDURATION: 1s
+      MTX_HLSSEGMENTCOUNT: 7
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+    networks: [internal, egress]
+
+  stream-proxy:
+    build: .
+    restart: unless-stopped
+    environment:
+      STREAM_JWT_SECRET: ${STREAM_JWT_SECRET}
+      MEDIAMTX_URL: http://mediamtx:8888
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL}
+      APP_ENV: ${APP_ENV:-development}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+    networks: [internal, web]
+    depends_on: [mediamtx]
+
+networks:
+  internal: { internal: true }
+  egress: {}
+  web: {}
